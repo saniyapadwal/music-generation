@@ -1,0 +1,396 @@
+/* Color Palette:
+   - Primary Background (bg-gray-900): #111827
+   - Secondary Background (bg-gray-800): #1f2937
+   - Base Text (text-gray-200): #e5e7eb
+   - Primary Accent (Action) (text-blue-500): #3b82f6
+   - Success/Generation (bg-green-500): #22c55e
+   - Waveform (text-cyan-400): #22d3ee
+   - Control/Emphasis (text-yellow-400): #facc15
+*/
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #111827; /* Primary Background */
+    color: #e5e7eb; /* Base Text */
+    line-height: 1.6;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar (Secondary Background) --- */
+.sidebar {
+    width: 280px;
+    background-color: #1f2937; /* Secondary Background */
+    color: #e5e7eb;
+    padding: 1.5rem;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar h3 {
+    color: #fff;
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #374151;
+}
+
+.no-files-msg {
+    color: #9ca3af;
+    font-size: 0.9rem;
+    text-align: center;
+    padding-top: 2rem;
+}
+
+.audio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #374151;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.audio-item:hover {
+    background: #4b5563;
+}
+
+.audio-item.active {
+    border: 2px solid #3b82f6; /* Primary Accent */
+}
+
+.play-icon {
+    color: #3b82f6; /* Primary Accent */
+    flex-shrink: 0;
+}
+
+.audio-info {
+    flex-grow: 1;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.audio-info strong {
+    display: block;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.audio-info small {
+    display: block;
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+/* --- Main Section --- */
+.main-content {
+    flex: 1;
+    padding: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.main-content h2 {
+    color: #e5e7eb;
+    margin-bottom: 2.5rem;
+}
+
+.music-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.music-form input[type="text"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #4b5563;
+    background-color: #374151; /* Darker input field */
+    color: #e5e7eb;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.music-form input[type="text"]:focus {
+    border-color: #3b82f6; /* Primary Accent */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.form-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+}
+
+.duration-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: #e5e7eb;
+    font-weight: 500;
+}
+
+.music-form input[type="number"] {
+    width: 50px;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #4b5563;
+    background-color: #374151;
+    color: #facc15; /* Control/Emphasis color for duration value */
+    text-align: center;
+}
+
+.generate-btn {
+    flex-shrink: 0;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e; /* Success/Generation color */
+    color: #111827; /* Dark text on bright button */
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.generate-btn:hover:not(:disabled) {
+    background: #16a34a;
+}
+
+.generate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- Output Section --- */
+.output-section {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.output-header {
+    color: #e5e7eb;
+    margin-bottom: 1.5rem;
+}
+
+.player-card {
+    background: #1f2937; /* Secondary Background */
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    max-width: 100%;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto 1rem auto;
+    background: #374151;
+    border-radius: 6px;
+}
+
+/* Waveform Color */
+.player-card canvas:not(.preview-canvas) {
+    /* The drawing context fillStyle in App.jsx should use #22d3ee */
+    border: 1px solid #22d3ee; 
+}
+
+.player-card audio {
+    width: 100%;
+    max-width: 550px;
+    margin-bottom: 1rem;
+    filter: invert(90%) hue-rotate(180deg); /* Adjusts default audio player for dark mode */
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #111827;
+    background: #3b82f6; /* Primary Accent for Download */
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.download-btn:hover {
+    background: #2563eb;
+}
+
+.desc-btn {
+    margin-top: 3rem;
+    padding: 0.8rem 1.5rem;
+    background: none;
+    border: 2px solid #facc15; /* Control/Emphasis color */
+    color: #facc15;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.desc-btn:hover {
+    background: #facc15;
+    color: #111827;
+}
+
+/* --- Popups/Modals --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.popup {
+    background: #1f2937; /* Secondary Background */
+    color: #e5e7eb;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 480px;
+    width: 90%;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid #374151;
+}
+
+.popup h3, .popup h4 {
+    margin-top: 0;
+    color: #fff;
+    border-bottom: 1px solid #374151;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Description Popup specific styles */
+.description-popup ul {
+    list-style: none;
+    padding: 0;
+}
+
+.term-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.5rem;
+    background: #374151;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.term-item:hover {
+    background: #4b5563;
+}
+
+.term-item.selected {
+    border: 2px solid #3b82f6; /* Primary Accent */
+    background: #3b82f630; /* Light accent background */
+}
+
+.term-item span {
+    flex-grow: 1;
+}
+
+.term-item input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #9ca3af;
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    margin-right: 0;
+}
+
+.term-item input[type="checkbox"]:checked {
+    background-color: #22c55e; /* Success/Generation color */
+    border-color: #22c55e;
+    position: relative;
+}
+
+.term-item input[type="checkbox"]:checked::after {
+    content: '✓';
+    color: #111827;
+    font-size: 14px;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+.popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.popup-close-btn {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    background: #374151;
+    color: #e5e7eb;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.popup-close-btn:hover {
+    background: #4b5563;
+}
+
+.delete-btn {
+    background: #dc2626; /* Red for danger */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* Canvas in Preview Modal (Placeholder) */
+.preview-canvas {
+    background: #111827;
+    border: 1px dashed #4b5563;
+    margin-top: 0;
+}
